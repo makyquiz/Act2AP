@@ -9,6 +9,7 @@ public class Fire : MonoBehaviour
     public float points = 0;
     public TextMeshProUGUI pointsText;
     public float distancePoints;
+    public float deathDelay = .5f;
 
     private void Update()
     {
@@ -24,7 +25,7 @@ public class Fire : MonoBehaviour
                 mesh.material.color = Color.red;
                 if (hit.transform.gameObject)
                 {
-                    Destroy(hit.transform.gameObject, 1);
+                    Destroy(hit.transform.gameObject, deathDelay);
                     distancePoints = Vector3.Distance(getCamera.transform.position, hit.transform.position);
                     points += distancePoints;
                     pointsText.text = points.ToString();
